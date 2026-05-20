@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>神峰十神 · 八字合参人格探源</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wood: #4a7c59; --wood-light: #e8f5e9;
+            --fire: #c75b39; --fire-light: #fde8e3;
+            --earth: #b8953f; --earth-light: #faf3e0;
+            --metal: #8a7e6e; --metal-light: #f0ece4;
+            --water: #3d5a73; --water-light: #e3edf5;
+            --bg: #f5f0e8; --card: #fffefc;
+            --ink: #2a2420; --ink-light: #6b6258; --ink-faint: #a89f8e;
+            --gold: #c9a961; --gold-light: #f3ecd8;
+            --shadow: 0 2px 8px rgba(42,36,32,0.04), 0 12px 32px rgba(42,36,32,0.08);
+            --shadow-hover: 0 4px 16px rgba(42,36,32,0.06), 0 20px 48px rgba(42,36,32,0.12);
+            --radius: 24px; --radius-sm: 16px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+            background: var(--bg);
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a961' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            min-height: 100vh; color: var(--ink); overflow-x: hidden;
+        }
+        .app { width:100%; max-width:640px; margin:0 auto; padding: 20px 16px 40px; position:relative; }
+
+        /* ===== 动画 ===== */
+        @keyframes fadeSlideUp {
+            from { opacity:0; transform: translateY(30px) scale(0.98); }
+            to { opacity:1; transform: translateY(0) scale(1); }
+        }
+        @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+        @keyframes scaleIn {
+            0% { transform: scale(0.6); opacity:0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity:1; }
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes rotateSlow { to { transform: rotate(360deg); } }
+        @keyframes pulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(201,169,97,0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(201,169,97,0); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes slideInLeft {
+            from { opacity:0; transform: translateX(-20px); }
+            to { opacity:1; transform: translateX(0); }
+        }
+        @keyframes growBar {
+            from { width: 0; }
+        }
+        @keyframes spinFade {
+            0% { opacity:0; transform: scale(0.8) rotate(-90deg); }
+            100% { opacity:1; transform: scale(1) rotate(0deg); }
+        }
+        .anim-fadeSlide { animation: fadeSlideUp 0.6s cubic-bezier(0.23,1,0.32,1) forwards; }
+        .anim-delay-1 { animation-delay: 0.1s; opacity:0; }
+        .anim-delay-2 { animation-delay: 0.2s; opacity:0; }
+        .anim-delay-3 { animation-delay: 0.3s; opacity:0; }
+        .anim-delay-4 { animation-delay: 0.4s; opacity:0; }
+
+        /* ===== 封面 ===== */
+        .cover { text-align:center; padding: 20px 0 30px; }
+        .cover-taiji-wrap {
+            width: 120px; height: 120px; margin: 0 auto 24px;
+            position: relative; animation: float 4s ease-in-out infinite;
+        }
+        .cover-taiji {
+            width: 100%; height: 100%; border-radius: 50%;
+            background: conic-gradient(var(--wood) 0deg 72deg, var(--fire) 72deg 144deg, var(--earth) 144deg 216deg, var(--metal) 216deg 288deg, var(--water) 288deg 360deg);
+            display: flex; align-items: center; justify-content: center;
+            animation: rotateSlow 20s linear infinite;
+            box-shadow: 0 8px 32px rgba(42,36,32,0.15);
+        }
+        .cover-taiji-inner {
+            width: 80px; height: 80px; background: var(--card); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .cover-taiji::before {
+            content: ''; position: absolute; inset: -8px; border-radius: 50%;
+            border: 2px dashed var(--gold); opacity: 0.4;
+            animation: rotateSlow 30s linear infinite reverse;
+        }
+        .cover h1 {
+            font-size: 2.4rem; font-weight: 900; letter-spacing: 0.08em;
+            background: linear-gradient(135deg, var(--wood), var(--fire), var(--earth));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 8px;
+        }
+        .cover .subtitle {
+            font-size: 1rem; color: var(--ink-light); line-height: 1.8; margin-bottom: 8px;
+        }
+        .cover .quote {
+            font-size: 0.82rem; color: var(--ink-faint); font-style: italic;
+            border-left: 3px solid var(--gold); padding-left: 12px; text-align: left;
+            display: inline-block; margin: 12px auto 28px; max-width: 90%;
+        }
+        .input-card {
+            background: var(--card); border-radius: var(--radius); padding: 24px;
+            box-shadow: var(--shadow); text-align: left; margin-bottom: 20px;
+            border: 1px solid rgba(201,169,97,0.15);
+        }
+        .input-group { margin-bottom: 16px; }
+        .input-group:last-child { margin-bottom: 0; }
+        .input-group label {
+            display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 8px;
+            color: var(--ink-light); display: flex; align-items: center; gap: 6px;
+        }
+        .date-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .date-grid.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+        select, input[type="number"] {
+            width: 100%; padding: 14px 12px; border: 2px solid #e8e0d4;
+            border-radius: var(--radius-sm); font-size: 1rem; font-family: inherit;
+            background: #faf8f4; color: var(--ink); outline: none; transition: all 0.25s;
+            cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b6258' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+        }
+        select:focus, input:focus { border-color: var(--gold); background: #fff; }
+        .hint { font-size: 0.78rem; color: var(--ink-faint); margin-top: 6px; font-style: italic; }
+
+        .btn {
+            display: block; width: 100%; padding: 16px 24px; border: none;
+            border-radius: 50px; font-size: 1.05rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s ease; font-family: inherit;
+            letter-spacing: 0.06em; text-align: center; position: relative; overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2c2416, #4a3f2e); color: #f7f3e6;
+            box-shadow: 0 6px 20px rgba(44,36,22,0.2);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(44,36,22,0.25); }
+        .btn-primary::after {
+            content: ''; position: absolute; top:0; left:-100%; width:100%; height:100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::after { left: 100%; }
+        .btn-outline {
+            background: transparent; color: #2c2416; border: 2px solid #d6cdb8;
+        }
+        .btn-outline:hover { border-color: var(--gold); background: var(--gold-light); }
+        .btn-sm { display: inline-block; width: auto; padding: 12px 28px; font-size: 0.92rem; }
+        .btn-row { display: flex; gap: 12px; margin-top: 24px; }
+        .btn-row .btn { flex: 1; }
+
+        /* ===== 答题 ===== */
+        .quiz-header { margin-bottom: 24px; }
+        .progress-wrap { margin-bottom: 20px; }
+        .progress-info { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--ink-light); margin-bottom: 6px; font-weight: 600; }
+        .progress-track { height: 6px; background: #e8e0d4; border-radius: 8px; overflow: hidden; position: relative; }
+        .progress-fill {
+            height: 100%; border-radius: 8px;
+            background: linear-gradient(90deg, var(--wood), var(--fire), var(--earth), var(--metal), var(--water));
+            background-size: 200% 100%; animation: shimmer 3s linear infinite;
+            transition: width 0.5s cubic-bezier(0.23,1,0.32,1);
+        }
+        .q-meta { font-size: 0.72rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+        .q-text { font-size: 1.35rem; font-weight: 800; line-height: 1.5; margin-bottom: 24px; color: var(--ink); }
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .opt-card {
+            display: flex; align-items: center; gap: 14px; width: 100%;
+            padding: 16px 18px; background: var(--card); border: 2px solid #ebe5d8;
+            border-radius: var(--radius-sm); cursor: pointer; font-size: 0.95rem;
+            transition: all 0.25s ease; text-align: left; font-family: inherit; color: var(--ink);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .opt-card:hover { border-color: var(--gold); transform: translateX(4px); box-shadow: var(--shadow); }
+        .opt-card.selected { border-color: var(--ink); background: #fff; box-shadow: var(--shadow-hover); transform: scale(1.01); }
+        .opt-letter {
+            width: 36px; height: 36px; border-radius: 50%; background: #f0ece4;
+            display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; transition: all 0.25s;
+        }
+        .opt-card.selected .opt-letter { background: var(--ink); color: #fff; }
+        .opt-text { line-height: 1.45; font-weight: 600; }
+
+        /* ===== 计算页 ===== */
+        .calc-page { text-align: center; padding: 40px 0; min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .calc-taiji {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: conic-gradient(var(--wood), var(--fire), var(--earth), var(--metal), var(--water), var(--wood));
+            animation: rotateSlow 3s linear infinite, pulse 2s ease-in-out infinite;
+            margin-bottom: 32px; position: relative;
+        }
+        .calc-taiji::after {
+            content: ''; position: absolute; inset: 12px; border-radius: 50%; background: var(--bg);
+        }
+        .calc-text { font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 12px; letter-spacing: 0.05em; }
+        .calc-sub { font-size: 0.85rem; color: var(--ink-faint); margin-bottom: 32px; max-width: 80%; line-height: 1.6; }
+        .calc-progress { width: 200px; height: 4px; background: #e8e0d4; border-radius: 4px; overflow: hidden; }
+        .calc-progress-bar { height: 100%; background: var(--gold); border-radius: 4px; transition: width 0.4s ease; }
+        .pillars-preview { display: flex; gap: 10px; margin-top: 28px; opacity: 0; transition: opacity 0.6s; }
+        .pillars-preview.show { opacity: 1; }
+        .pillar-mini {
+            background: var(--card); border-radius: 12px; padding: 10px 14px; font-size: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid rgba(201,169,97,0.2);
+            min-width: 60px;
+        }
+        .pillar-mini .label { font-size: 0.65rem; color: var(--ink-faint); margin-bottom: 4px; }
+        .pillar-mini .gan { font-size: 1.1rem; font-weight: 800; }
+
+        /* ===== 结果页 ===== */
+        .result-section {
+            background: var(--card); border-radius: var(--radius); padding: 28px 24px;
+            margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.03);
+            opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.23,1,0.32,1);
+        }
+        .result-section.visible { opacity: 1; transform: translateY(0); }
+        .sec-title {
+            font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-bottom: 18px;
+            display: flex; align-items: center; gap: 10px; padding-bottom: 12px;
+            border-bottom: 2px solid var(--gold-light);
+        }
+        .sec-title .icon { font-size: 1.3rem; }
+        .sec-title .line { flex:1; height:1px; background: linear-gradient(90deg, var(--gold-light), transparent); }
+
+        /* 命盘 */
+        .mingpan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .pillar-card {
+            background: linear-gradient(135deg, #faf8f4, #fff); border-radius: var(--radius-sm);
+            padding: 14px 8px; text-align: center; border: 1px solid #f0ece4;
+            position: relative; overflow: hidden; transition: transform 0.3s;
+        }
+        .pillar-card:hover { transform: translateY(-3px); }
+        .pillar-card::before {
+            content: ''; position: absolute; top:0; left:0; right:0; height: 3px;
+            background: var(--gold); opacity: 0.3;
+        }
+        .pillar-card .position { font-size: 0.68rem; color: var(--ink-faint); margin-bottom: 6px; font-weight: 700; letter-spacing: 0.08em; }
+        .pillar-card .gan { font-size: 1.6rem; font-weight: 900; line-height: 1.2; }
+        .pillar-card .zhi { font-size: 1.3rem; font-weight: 700; color: var(--ink-light); margin-top: 2px; }
+        .pillar-card .shishen { font-size: 0.65rem; margin-top: 6px; padding: 2px 6px; border-radius: 8px; display: inline-block; font-weight: 700; }
+        .pillar-card .canggan { font-size: 0.6rem; color: var(--ink-faint); margin-top: 4px; }
+        .ss-yin { background: var(--water-light); color: var(--water); }
+        .ss-yang { background: var(--wood-light); color: var(--wood); }
+        .ss-cai { background: var(--earth-light); color: var(--earth); }
+        .ss-guan { background: var(--metal-light); color: var(--metal); }
+        .ss-sha { background: var(--fire-light); color: var(--fire); }
+        .ss-shi { background: var(--wood-light); color: var(--wood); }
+        .ss-shang { background: var(--fire-light); color: var(--fire); }
+        .ss-bi { background: var(--wood-light); color: var(--wood); }
+        .ss-jie { background: var(--earth-light); color: var(--earth); }
+
+        /* 人格头图 */
+        .hero-card {
+            text-align: center; padding: 32px 20px; position: relative;
+            background: linear-gradient(135deg, rgba(74,124,89,0.06), rgba(201,169,97,0.06));
+            border-radius: var(--radius); margin-bottom: 20px;
+            border: 1px solid rgba(201,169,97,0.15);
+        }
+        .hero-avatar {
+            width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 16px;
+            display: flex; align-items: center; justify-content: center; font-size: 48px;
+            background: var(--card); box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            animation: scaleIn 0.7s ease;
+            border: 3px solid var(--gold-light);
+        }
+        .hero-name { font-size: 2rem; font-weight: 900; margin-bottom: 4px; }
+        .hero-tagline { font-size: 1rem; color: var(--ink-light); font-weight: 600; }
+        .hero-badges { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+        .badge {
+            padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+            background: var(--card); border: 1px solid #e8e0d4;
+        }
+
+        /* 分析卡片 */
+        .analysis-box {
+            background: #faf8f4; border-radius: var(--radius-sm); padding: 18px;
+            margin: 12px 0; border-left: 4px solid var(--gold); font-size: 0.9rem; line-height: 1.8;
+        }
+        .analysis-box.wood { border-left-color: var(--wood); background: var(--wood-light); }
+        .analysis-box.fire { border-left-color: var(--fire); background: var(--fire-light); }
+        .analysis-box.earth { border-left-color: var(--earth); background: var(--earth-light); }
+        .analysis-box.metal { border-left-color: var(--metal); background: var(--metal-light); }
+        .analysis-box.water { border-left-color: var(--water); background: var(--water-light); }
+        .analysis-box h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .analysis-box p { margin-bottom: 6px; }
+        .analysis-box p:last-child { margin-bottom: 0; }
+        .highlight { color: var(--fire); font-weight: 700; }
+        .highlight-gold { color: var(--earth); font-weight: 700; }
+
+        /* 能量条 */
+        .energy-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; }
+        .energy-label { width: 60px; font-weight: 700; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .energy-bar-wrap { flex: 1; height: 10px; background: #f0ece4; border-radius: 10px; overflow: hidden; position: relative; }
+        .energy-bar { height: 100%; border-radius: 10px; transition: width 1.2s cubic-bezier(0.23,1,0.32,1); position: relative; }
+        .energy-bar::after {
+            content: ''; position: absolute; inset: 0; border-radius: 10px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background-size: 200% 100%; animation: shimmer 2s linear infinite;
+        }
+        .energy-score { width: 28px; text-align: right; font-weight: 800; font-size: 0.85rem; }
+
+        /* 喜忌 */
+        .yongshen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+        .ys-card {
+            border-radius: var(--radius-sm); padding: 16px; text-align: center;
+            border: 2px solid; transition: transform 0.3s;
+        }
+        .ys-card:hover { transform: translateY(-3px); }
+        .ys-card .ys-title { font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.1em; }
+        .ys-card .ys-content { font-size: 0.9rem; font-weight: 800; }
+        .ys-xi { background: var(--wood-light); border-color: var(--wood); color: var(--wood); }
+        .ys-ji { background: var(--fire-light); border-color: var(--fire); color: var(--fire); }
+        .ys-yao { background: var(--earth-light); border-color: var(--earth); color: var(--earth); }
+        .ys-chou { background: var(--water-light); border-color: var(--water); color: var(--water); }
+
+        /* 建议标签 */
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tag-pill {
+            padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+            background: var(--gold-light); color: var(--ink); border: 1px solid rgba(201,169,97,0.3);
+        }
+
+        /* 网格 */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .info-card {
+            border-radius: var(--radius-sm); padding: 16px; font-size: 0.85rem; line-height: 1.7;
+        }
+        .info-card h4 { font-weight: 800; margin-bottom: 10px; font-size: 0.9rem; }
+        .info-card ul { list-style: none; padding: 0; }
+        .info-card li { padding: 3px 0; padding-left: 14px; position: relative; }
+        .info-card li::before { content: ''; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; }
+        .card-strong { background: var(--wood-light); border: 1px solid rgba(74,124,89,0.15); }
+        .card-strong li::before { background: var(--wood); }
+        .card-weak { background: var(--fire-light); border: 1px solid rgba(199,91,57,0.15); }
+        .card-weak li::before { background: var(--fire); }
+
+        /* 分享条 */
+        .share-bar {
+            background: linear-gradient(135deg, #2c2416, #4a3f2e); color: #f7f3e6;
+            border-radius: var(--radius); padding: 24px; text-align: center; margin-top: 24px;
+        }
+        .share-bar h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .share-bar p { font-size: 0.85rem; opacity: 0.8; margin-bottom: 16px; }
+
+        /* 底部 */
+        .footer-note {
+            text-align: center; font-size: 0.75rem; color: var(--ink-faint);
+            margin-top: 24px; line-height: 1.6; padding: 0 20px;
+        }
+
+        @media (max-width: 480px) {
+            .app { padding: 12px 12px 30px; }
+            .cover h1 { font-size: 1.9rem; }
+            .q-text { font-size: 1.15rem; }
+            .mingpan-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .yongshen-grid { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .date-grid.four { grid-template-columns: 1fr 1fr; }
+            .btn-row { flex-direction: column; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+// ==================== 数据层 ====================
+const GAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const ZHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const GAN_ELEM = {甲:'木',乙:'木',丙:'火',丁:'火',戊:'土',己:'土',庚:'金',辛:'金',壬:'水',癸:'水'};
+const GAN_YIN = {甲:false,乙:true,丙:false,丁:true,戊:false,己:true,庚:false,辛:true,壬:false,癸:true};
+const ZHI_ELEM = {子:'水',丑:'土',寅:'木',卯:'木',辰:'土',巳:'火',午:'火',未:'土',申:'金',酉:'金',戌:'土',亥:'水'};
+const CANG_GAN = {
+    子:['癸'], 丑:['己','癸','辛'], 寅:['甲','丙','戊'], 卯:['乙'],
+    辰:['戊','乙','癸'], 巳:['丙','庚','戊'], 午:['丁','己'], 未:['己','丁','乙'],
+    申:['庚','壬','戊'], 酉:['辛'], 戌:['戊','辛','丁'], 亥:['壬','甲']
+};
+const SHENG = {木:'火',火:'土',土:'金',金:'水',水:'木'};
+const KE = {木:'土',土:'水',水:'火',火:'金',金:'木'};
+const BEI_SHENG = {木:'水',水:'金',金:'土',土:'火',火:'木'};
+const BEI_KE = {木:'金',金:'火',火:'水',水:'土',土:'木'};
+
+const TYPE_DATA = {
+    jia: { name:'甲木·参天', emoji:'🌳', color:'#4a7c59', elem:'木', yin:false, tagline:'正直刚毅，领袖之风',
+        desc:'甲木为阳木，如参天大树，拔地而起，直上云霄。《神峰通考》云："甲木参天，脱胎要火，春不容金，秋不容土。" 您天生具备领袖气质，刚正不阿，有担当。行事光明磊落，不喜拐弯抹角，然过刚易折，需火来通明，金来雕琢。',
+        shenfeng:'《命理正宗》曰："甲木参天，脱胎要火。" 春木旺盛，宜火发荣；秋木凋零，宜土栽培。甲木之人，贵在得用，用则成栋梁，不用则为樵柴。',
+        strengths:['正直可靠，一诺千金','组织力与领导力超群','积极进取，目标明确','心胸开阔，不拘小节'], 
+        weaknesses:['固执己见，难以迂回','缺乏变通，易撞南墙','有时鲁莽，不计后果','不擅细节，粗枝大叶'],
+        careers:['企业管理者','建筑设计师','法官律师','教育领袖','战略顾问'], 
+        remedy: { elem:'火', color:'红、紫、橙', action:'多接触阳光与火元素，穿戴暖色衣物，培养热情与表达力。木赖火以通明，火能泄木之秀气。', quote:'甲木无火，虽高不秀；得火而发，方能参天。' } },
+    yi: { name:'乙木·柔藤', emoji:'🌿', color:'#6fa86b', elem:'木', yin:true, tagline:'柔韧灵巧，顺势而为',
+        desc:'乙木为阴木，似藤萝花草，柔韧婉转，依附而生。《神峰通考》谓："乙木虽柔，刲羊解牛，怀丁抱丙，跨凤乘猴。" 您温婉而富韧性，善于适应环境，以柔克刚是您的天赋。乙木之人，贵在借势，如藤攀树，如萝附石。',
+        shenfeng:'《命理正宗》论乙木："怀丁抱丙，跨凤乘猴。" 乙木柔弱，须借丙火以生发，借甲木以依附。无甲则如蔓草无树，虽柔亦枯。',
+        strengths:['适应力极强，随遇而安','心思细腻，善解人意','富有创造力与审美','善于协调关系'], 
+        weaknesses:['依赖性强，缺乏独立','主见不坚，易受左右','优柔寡断，错失良机','有时过于迎合'],
+        careers:['设计师','外交官','心理咨询师','园艺花艺','艺术创作'], 
+        remedy: { elem:'水', color:'蓝、黑、青', action:'增强水元素滋养，多近水边，穿戴蓝色系，以水润木，使柔藤常青。', quote:'乙木得水，则婉转有情；水多木漂，则根柢不固。' } },
+    bing: { name:'丙火·骄阳', emoji:'☀️', color:'#c75b39', elem:'火', yin:false, tagline:'热情奔放，光耀四方',
+        desc:'丙火为阳火，犹如烈日当空，普照万物，无所不至。《神峰通考》言："丙火猛烈，欺霜侮雪，能煅庚金，逢辛反怯。" 您热情开朗，充满感染力，走到哪里都是焦点。慷慨大方，乐于照亮他人，从不畏惧困难。',
+        shenfeng:'《命理正宗》论丙火："丙火猛烈，欺霜侮雪。" 丙火至阳，宜壬水相照，方成既济之美。无水则炎燥偏枯，太过猛烈反伤身。',
+        strengths:['热情洋溢，感染力强','领导魅力，众人追随','光明磊落，嫉恶如仇','行动迅速，说干就干'], 
+        weaknesses:['急躁冲动，缺乏耐心','好大喜功，易虎头蛇尾','锋芒太露，易得罪人','情绪波动大'],
+        careers:['企业家','政治家','演艺明星','公关传媒','餐饮主厨'], 
+        remedy: { elem:'水', color:'黑、深蓝、灰', action:'以水调候，佩戴黑曜石或深色饰品，练习静坐冥想，水火既济方得长久。', quote:'丙火逢壬，日照江湖，光辉灿烂，文明之象。' } },
+    ding: { name:'丁火·灯烛', emoji:'🕯️', color:'#c7745b', elem:'火', yin:true, tagline:'细腻敏锐，洞察人心',
+        desc:'丁火为阴火，如灯烛之星，幽微而持久，能照暗室。《神峰通考》曰："丁火柔中，内性昭融，抱乙而孝，合壬而忠。" 您心思细腻，洞察力极强，能在黑暗中看清本质。外表温和，内心信念不灭，善于以柔克刚。',
+        shenfeng:'《命理正宗》论丁火："丁火柔中，内性昭融。" 丁火至弱，然能照亮幽暗。最喜甲木为源，庚劈甲引丁，方成燎原之势。',
+        strengths:['敏锐洞察，见微知著','思维缜密，逻辑清晰','富有同理心，善解人意','忠诚可靠，信念坚定'], 
+        weaknesses:['多疑敏感，易多思虑','有时阴郁，情绪内敛','缺乏安全感，心力消耗大','过于执着细节'],
+        careers:['心理咨询师','侦探推理','医生学者','精密工匠','艺术策展'], 
+        remedy: { elem:'木', color:'绿、青、翠', action:'补木生火，多置绿植，穿戴木质饰品，保持希望与生机，甲木为丁火之源。', quote:'丁火无甲，如灯无油，虽明不久；得甲则辉，生生不息。' } },
+    wu: { name:'戊土·城垣', emoji:'⛰️', color:'#b8953f', elem:'土', yin:false, tagline:'厚重沉稳，信义为本',
+        desc:'戊土为阳土，如巍峨城墙，厚重坚固，守卫一方。《神峰通考》云："戊土固重，既中且正，静翕动辟，万物司命。" 您稳重可靠，诚信笃实，是朋友最坚实的后盾。注重实际，一步一个脚印，有包容万物之胸怀。',
+        shenfeng:'《命理正宗》论戊土："戊土固重，既中且正。" 土旺四季，生于春则弱，生于秋则休。戊土厚重，宜甲木疏劈，方成有用之土。',
+        strengths:['稳重诚信，重诺守信','包容大度，厚德载物','务实坚韧，脚踏实地','责任心强，堪当大任'], 
+        weaknesses:['保守固执，不善变通','缺乏情趣，过于严肃','反应较慢，错失先机','不善表达情感'],
+        careers:['财务管理','行政管理','建筑工程','农业畜牧','公务员'], 
+        remedy: { elem:'木', color:'绿、青', action:'以木疏土，多运动亲近自然，佩戴翡翠或绿松石，让生机疏通固执。', quote:'戊土无甲，则土实不灵；得木疏土，方能生育万物。' } },
+    ji: { name:'己土·田园', emoji:'🌱', color:'#c7a86b', elem:'土', yin:true, tagline:'温润滋养，无私付出',
+        desc:'己土为阴土，如肥沃田园，温润细腻，养育万物。《神峰通考》谓："己土卑湿，中正蓄藏，不愁木盛，不畏水狂。" 您温和包容，善于培育和照顾他人，心地善良，不求回报。己土之人，如大地之母，默默承载。',
+        shenfeng:'《命理正宗》论己土："己土卑湿，中正蓄藏。" 己土柔土，能生万物，亦易被万物所伤。喜丙火暖土，去其寒湿，方能生育。',
+        strengths:['温柔体贴，乐于奉献','耐心细致，照顾周全','诚实守信，值得信赖','适应力强，随遇而安'], 
+        weaknesses:['优柔寡断，缺乏原则','易受委屈，过度付出','过于被动，等待安排','缺乏主见，随波逐流'],
+        careers:['护士护理','教师育人','社工服务','营养健康','手工艺人'], 
+        remedy: { elem:'火', color:'红、橙、紫', action:'补火生土，多晒太阳，穿着暖色，提升决断力与积极性，丙火去己之寒湿。', quote:'己土得丙，寒湿尽去，田园肥沃，万物生发。' } },
+    geng: { name:'庚金·刀剑', emoji:'⚔️', color:'#8a7e6e', elem:'金', yin:false, tagline:'刚毅果决，锐不可当',
+        desc:'庚金为阳金，似刀剑斧钺，刚强锐利，无坚不摧。《神峰通考》曰："庚金带煞，刚健为最，得水而清，得火而锐。" 您刚强果断，具有非凡魄力与竞争力。不畏强权，敢于冲破阻碍，是乱世之英雄，治世之干将。',
+        shenfeng:'《命理正宗》论庚金："庚金带煞，刚健为最。" 庚金至刚，喜丁火锻炼，方成器皿。无火则金顽不灵，有水则金白水清。',
+        strengths:['果断勇敢，意志如铁','讲义气，重然诺','竞争力强，不甘人后','执行力超群，雷厉风行'], 
+        weaknesses:['好斗冲动，易树敌','缺乏圆融，刚极易折','有时冷酷，不近人情','固执己见，不听劝谏'],
+        careers:['军警司法','律师诉讼','工程技术','外科医生','金融投资'], 
+        remedy: { elem:'水', color:'黑、蓝、白', action:'以水泄金之锐气，佩戴黑曜石或水晶，学习柔和之道，刚柔并济。', quote:'庚金得水，则金白水清，刚而不暴；得火则器成，锋芒毕露。' } },
+    xin: { name:'辛金·珠玉', emoji:'💎', color:'#a89878', elem:'金', yin:true, tagline:'精致敏感，追求完美',
+        desc:'辛金为阴金，如珠玉首饰，精致温润，光彩照人。《神峰通考》云："辛金软弱，温润而清，畏土之叠，乐水之盈。" 您追求精致与完美，审美眼光独到，对细节近乎苛刻。自尊心强，渴望被珍视，如珠玉需呵护与打磨。',
+        shenfeng:'《命理正宗》论辛金："辛金软弱，温润而清。" 辛金珠玉，最怕土埋金掩，喜壬水冲洗，方显光华。亦喜丁火温养，不致寒凝。',
+        strengths:['精致优雅，品味独到','追求完美，精益求精','思维清晰，条理分明','自尊自爱，洁身自好'], 
+        weaknesses:['虚荣爱面子','挑剔苛刻，难容瑕疵','易生嫉妒，攀比心重','内心脆弱，易受伤'],
+        careers:['珠宝鉴定','设计师','艺术修复','医生编辑','品质管理'], 
+        remedy: { elem:'水', color:'蓝、灰、银白', action:'以水洗金，多接触水元素，穿戴蓝色或银白饰品，让心境通透圆融。', quote:'辛金见壬，如珠玉得洗，光彩照人；见土则埋，才华不彰。' } },
+    ren: { name:'壬水·江河', emoji:'🌊', color:'#3d5a73', elem:'水', yin:false, tagline:'智慧奔放，自由不羁',
+        desc:'壬水为阳水，如江河湖海，奔腾不息，浩瀚无涯。《神峰通考》言："壬水通河，能泄金气，刚中之德，周流不滞。" 您聪明豁达，思维开阔，不喜约束。天生具谋略与远见，但易泛滥无制，需堤岸以约束。',
+        shenfeng:'《命理正宗》论壬水："壬水通河，能泄金气。" 壬水汪洋，喜戊土为堤，方成有用之水。无制则泛滥，有制则灌溉万物。',
+        strengths:['聪明睿智，谋略深远','心胸宽广，不拘小节','善于变通，灵活应变','领袖潜质，感召力强'], 
+        weaknesses:['放纵不羁，难守规矩','缺乏耐心，浅尝辄止','情绪起伏，难以捉摸','好高骛远，不切实际'],
+        careers:['航海贸易','哲学研究','战略策划','自由职业','媒体传播'], 
+        remedy: { elem:'土', color:'黄、棕、咖啡', action:'以土制水，佩戴黄水晶或玉石，培养务实习惯，建立稳定边界，戊土为壬水之堤。', quote:'壬水无戊，汪洋无归；得土为堤，方能灌溉良田，成其大用。' } },
+    gui: { name:'癸水·雨露', emoji:'💧', color:'#5a7d9c', elem:'水', yin:true, tagline:'细腻内敛，润物无声',
+        desc:'癸水为阴水，如雨露甘霖，细腻无声，渗透万物。《神峰通考》曰："癸水至弱，达于天津，得龙而运，功化斯神。" 您温柔细腻，内敛沉静，拥有极强渗透力与洞察力。不善张扬，却总能在关键时刻发挥作用，以柔克刚。',
+        shenfeng:'《命理正宗》论癸水："癸水至弱，达于天津。" 癸水雨露，至弱之物，然能润物无声。喜庚金发源，辛金无用；喜丙火照暖，去其寒湿。',
+        strengths:['细腻沉静，心思缜密','洞察入微，直觉敏锐','善解人意，润物无声','想象力丰富，灵感充沛'], 
+        weaknesses:['过于内向，不善表达','缺乏安全感，易悲观','有时阴郁，情绪低沉','依赖环境，独立性弱'],
+        careers:['研究员','作家诗人','心理师','幕后策划','灵性导师'], 
+        remedy: { elem:'火', color:'红、紫、暖黄', action:'以火暖水，多参与社交，穿戴红色饰品，让温暖驱散阴霾，丙火照暖癸水。', quote:'癸水得丙，寒湿尽化，雨露蒸腾，化为祥云，润泽苍生。' } }
+};
+const TYPE_KEYS = Object.keys(TYPE_DATA);
+
+// 20道情景题
+const QUESTIONS = [
+    { text:'面对一个重要项目，您倾向于？', opts:[
+        {txt:'制定周密计划并严格执行', t:'jia'},{txt:'灵活应变，根据情况调整策略', t:'yi'},
+        {txt:'鼓舞团队士气，带头冲锋', t:'bing'},{txt:'先观察分析，找到关键突破口', t:'ding'}
+    ]},
+    { text:'朋友遇到困难向您倾诉，您通常会？', opts:[
+        {txt:'给出直接建议，帮Ta解决问题', t:'geng'},{txt:'默默陪伴，倾听Ta的情绪', t:'ji'},
+        {txt:'用自己的经历激励Ta', t:'bing'},{txt:'冷静分析，帮Ta理清思路', t:'xin'}
+    ]},
+    { text:'您更欣赏哪种品质？', opts:[
+        {txt:'坚韧不拔，如磐石般可靠', t:'wu'},{txt:'温柔细腻，润物无声', t:'gui'},
+        {txt:'热情似火，敢爱敢恨', t:'bing'},{txt:'深沉智慧，运筹帷幄', t:'ren'}
+    ]},
+    { text:'周末闲暇，您更想？', opts:[
+        {txt:'登山远足，挑战体能', t:'jia'},{txt:'逛美术馆或听音乐会', t:'xin'},
+        {txt:'约三五好友热闹聚会', t:'bing'},{txt:'在家读书或做手工', t:'gui'}
+    ]},
+    { text:'处理人际冲突时，您倾向？', opts:[
+        {txt:'坚持原则，直接表达立场', t:'geng'},{txt:'调和矛盾，照顾各方感受', t:'ji'},
+        {txt:'灵活回避，等待时机化解', t:'yi'},{txt:'冷静分析，寻找公平方案', t:'wu'}
+    ]},
+    { text:'哪种工作环境最吸引您？', opts:[
+        {txt:'充满挑战和竞争的氛围', t:'geng'},{txt:'稳定有序、按部就班', t:'wu'},
+        {txt:'自由开放、可发挥创意', t:'ren'},{txt:'温馨合作、彼此支持', t:'ji'}
+    ]},
+    { text:'您如何看待规则？', opts:[
+        {txt:'规则是秩序的基石，必须遵守', t:'jia'},{txt:'规则可灵活变通，看情况', t:'yi'},
+        {txt:'讨厌束缚，规则就是用来打破的', t:'ren'},{txt:'关注规则背后的逻辑与公平', t:'ding'}
+    ]},
+    { text:'做重要决定时，您更依赖？', opts:[
+        {txt:'数据和理性分析', t:'ding'},{txt:'直觉和内心感受', t:'gui'},
+        {txt:'过往经验和传统', t:'wu'},{txt:'当场判断和魄力', t:'geng'}
+    ]},
+    { text:'朋友形容您更像哪种自然景象？', opts:[
+        {txt:'巍峨高山', t:'wu'},{txt:'涓涓细流', t:'gui'},{txt:'炽热阳光', t:'bing'},{txt:'茂密森林', t:'jia'}
+    ]},
+    { text:'面对突发变故，您的第一反应？', opts:[
+        {txt:'迅速行动，控制局面', t:'geng'},{txt:'安抚周围人情绪', t:'ji'},
+        {txt:'冷静思考对策', t:'ding'},{txt:'顺势而为，随遇而安', t:'yi'}
+    ]},
+    { text:'您更偏爱哪种交流方式？', opts:[
+        {txt:'直接坦率，开门见山', t:'geng'},{txt:'委婉含蓄，留有余地', t:'yi'},
+        {txt:'生动热情，富有感染力', t:'bing'},{txt:'逻辑清晰，有条有理', t:'xin'}
+    ]},
+    { text:'哪种艺术形式更打动您？', opts:[
+        {txt:'气势磅礴的交响乐', t:'jia'},{txt:'精致细腻的工笔画', t:'xin'},
+        {txt:'深邃神秘的星空摄影', t:'gui'},{txt:'自由奔放的街头涂鸦', t:'ren'}
+    ]},
+    { text:'您认为成功的关键是？', opts:[
+        {txt:'坚韧不拔的毅力', t:'wu'},{txt:'敏锐的洞察与智慧', t:'ding'},
+        {txt:'广泛的人脉与社交', t:'bing'},{txt:'顺应时势的变通', t:'yi'}
+    ]},
+    { text:'在团队中，您通常扮演？', opts:[
+        {txt:'发号施令的领导者', t:'jia'},{txt:'出谋划策的智囊', t:'ren'},
+        {txt:'调和关系的润滑剂', t:'ji'},{txt:'精益求精的完善者', t:'xin'}
+    ]},
+    { text:'您更在意？', opts:[
+        {txt:'个人荣誉与成就', t:'geng'},{txt:'内心平静与和谐', t:'gui'},
+        {txt:'社会认可与地位', t:'bing'},{txt:'家庭温暖与情感', t:'ji'}
+    ]},
+    { text:'哪种颜色最能代表您的内心？', opts:[
+        {txt:'生机勃勃的绿色', t:'jia'},{txt:'深邃宁静的蓝色', t:'gui'},
+        {txt:'温暖炽热的红色', t:'bing'},{txt:'沉稳厚重的棕色', t:'wu'}
+    ]},
+    { text:'学习新知识时，您喜欢？', opts:[
+        {txt:'通过实践和体验掌握', t:'yi'},{txt:'深入研究理论体系', t:'ding'},
+        {txt:'向专家请教，快速入门', t:'ren'},{txt:'按部就班系统学习', t:'wu'}
+    ]},
+    { text:'您如何面对失败？', opts:[
+        {txt:'越挫越勇，马上再战', t:'geng'},{txt:'反思总结，避免再犯', t:'xin'},
+        {txt:'寻求朋友安慰鼓励', t:'bing'},{txt:'暂时放下，调整心态', t:'gui'}
+    ]},
+    { text:'如果拥有超能力，您希望是？', opts:[
+        {txt:'力大无穷，改变地形', t:'jia'},{txt:'读心术，洞悉一切', t:'ding'},
+        {txt:'呼风唤雨，控制水元素', t:'ren'},{txt:'治愈伤痛，抚慰心灵', t:'ji'}
+    ]},
+    { text:'哪种人生格言更贴近您？', opts:[
+        {txt:'"天行健，君子以自强不息"', t:'wu'},{txt:'"上善若水，水善利万物而不争"', t:'gui'},
+        {txt:'"星星之火，可以燎原"', t:'bing'},{txt:'"精诚所至，金石为开"', t:'xin'}
+    ]}
+];
+
+// ==================== 八字引擎 ====================
+const BaziEngine = {
+    // 已知1949年10月1日为甲子日
+    getDayPillar(y, m, d) {
+        const base = new Date(1949, 9, 1); base.setHours(0,0,0,0);
+        const target = new Date(y, m-1, d); target.setHours(0,0,0,0);
+        const diff = Math.round((target - base) / 86400000);
+        return { gan: GAN[((diff % 10) + 10) % 10], zhi: ZHI[((diff % 12) + 12) % 12] };
+    },
+    getYearPillar(y, m, d) {
+        const liChun = new Date(y, 1, 4); // 2月4日立春（简化）
+        const target = new Date(y, m-1, d);
+        const effY = target < liChun ? y - 1 : y;
+        return { gan: GAN[(effY - 4) % 10], zhi: ZHI[(effY - 4) % 12] };
+    },
+    getMonthZhi(m, d) {
+        // 简化节气判断
+        const jq = [[2,4],[3,6],[4,5],[5,6],[6,6],[7,8],[8,8],[9,8],[10,8],[11,7],[12,7],[1,6]];
+        let idx = 1; // 丑月默认
+        for (let i = jq.length - 1; i >= 0; i--) {
+            if (m > jq[i][0] || (m === jq[i][0] && d >= jq[i][1])) { idx = (i + 2) % 12; break; }
+            if (m === 1 && d >= 6) { idx = 1; break; } // 小寒后丑月
+        }
+        if (m === 1 && d < 6) idx = 0; // 子月
+        return ZHI[idx];
+    },
+    getMonthGan(yearGan, monthZhi) {
+        const startMap = {甲:2,己:2,乙:4,庚:4,丙:6,辛:6,丁:8,壬:8,戊:0,癸:0};
+        const zhiIdx = ZHI.indexOf(monthZhi);
+        return GAN[(startMap[yearGan] + (zhiIdx - 2) + 10) % 10];
+    },
+    getHourPillar(dayGan, hour) {
+        if (hour == null) return null;
+        const zhiIdx = Math.floor(((hour + 1) % 24) / 2) % 12;
+        const startMap = {甲:0,己:0,乙:2,庚:2,丙:4,辛:4,丁:6,壬:6,戊:8,癸:8};
+        return { gan: GAN[(startMap[dayGan] + zhiIdx) % 10], zhi: ZHI[zhiIdx] };
+    },
+    getShiShen(dayGan, targetGan) {
+        if (dayGan === targetGan) return '比肩';
+        const dElem = GAN_ELEM[dayGan], tElem = GAN_ELEM[targetGan];
+        const dYin = GAN_YIN[dayGan], tYin = GAN_YIN[targetGan];
+        if (dElem === tElem) return dYin === tYin ? '比肩' : '劫财';
+        if (SHENG[dElem] === tElem) return dYin === tYin ? '食神' : '伤官';
+        if (KE[dElem] === tElem) return dYin === tYin ? '偏财' : '正财';
+        if (BEI_KE[dElem] === tElem) return dYin === tYin ? '七杀' : '正官';
+        if (BEI_SHENG[dElem] === tElem) return dYin === tYin ? '偏印' : '正印';
+        return '';
+    },
+    getShiShenClass(ss) {
+        const map = {'正印':'ss-yin','偏印':'ss-yang','正财':'ss-cai','偏财':'ss-cai','正官':'ss-guan','七杀':'ss-sha','食神':'ss-shi','伤官':'ss-shang','比肩':'ss-bi','劫财':'ss-jie'};
+        return map[ss] || '';
+    },
+    analyzeStrength(dayGan, monthZhi, dayZhi, yearGan, monthGan, hourPillar) {
+        const dElem = GAN_ELEM[dayGan];
+        const mElem = ZHI_ELEM[monthZhi];
+        let score = 0;
+        // 月令（权重最大）
+        if (mElem === dElem) score += 45;
+        else if (BEI_SHENG[mElem] === dElem) score += 35;
+        else if (SHENG[dElem] === mElem) score += 15;
+        else score += 5;
+        // 日支
+        if (dayZhi) {
+            if (ZHI_ELEM[dayZhi] === dElem) score += 20;
+            else if ((CANG_GAN[dayZhi] || []).some(g => GAN_ELEM[g] === dElem)) score += 12;
+            else if (BEI_SHENG[ZHI_ELEM[dayZhi]] === dElem) score += 6;
+        }
+        // 其他天干
+        [yearGan, monthGan].forEach(g => {
+            if (!g) return;
+            if (GAN_ELEM[g] === dElem) score += 10;
+            else if (BEI_SHENG[GAN_ELEM[g]] === dElem) score += 5;
+        });
+        // 时柱
+        if (hourPillar) {
+            if (GAN_ELEM[hourPillar.gan] === dElem) score += 8;
+            if (ZHI_ELEM[hourPillar.zhi] === dElem) score += 5;
+            else if ((CANG_GAN[hourPillar.zhi] || []).some(g => GAN_ELEM[g] === dElem)) score += 3;
+        }
+        if (score >= 65) return { level:'身强', score, desc:'日主得令得地，气势旺盛，能任财官' };
+        if (score >= 45) return { level:'中和', score, desc:'日主力量平和，宜顺其天性' };
+        if (score >= 25) return { level:'身弱', score, desc:'日主失令失地，需印比扶助' };
+        return { level:'极弱', score, desc:'日主虚浮无根，或可从势化气' };
+    },
+    analyzeGeJu(monthZhi, monthGan, dayGan) {
+        const mElem = ZHI_ELEM[monthZhi];
+        const mgSS = this.getShiShen(dayGan, monthGan);
+        const geJuMap = {
+            木: {透干:'比劫', name:'建禄/月劫格', desc:'月令建禄，宜财官透干发福'},
+            火: {透干:'比劫', name:'建禄格', desc:'火性炎上，宜水调候，金生水为财'},
+            土: {透干:'比劫', name:'稼穑/建禄格', desc:'土厚载物，宜木疏土，金泄秀'},
+            金: {透干:'比劫', name:'建禄/羊刃格', desc:'金刚水柔，宜火锻炼，方成器皿'},
+            水: {透干:'比劫', name:'建禄/月劫格', desc:'水旺宜土为堤，火为财，木为食伤'}
+        };
+        // 简化为月令本气格局
+        return geJuMap[mElem] || {name:'普通格局', desc:'以月令取格，配合干支论用'};
+    },
+    analyzeYongShen(dayGan, strength, monthZhi) {
+        const dElem = GAN_ELEM[dayGan];
+        const mElem = ZHI_ELEM[monthZhi];
+        let bing = '', yao = '', yaoElem = '', ji = [];
+
+        if (strength.level === '身强' || strength.level === '中和') {
+            bing = `日主${dElem}气偏旺，或比劫林立，或印星生扶太过，需泄耗以流通`;
+            yaoElem = KE[dElem]; // 我克者为财
+            if (mElem === BEI_KE[dElem]) yaoElem = SHENG[dElem]; // 月令为官杀，取食伤制杀
+            ji = ['印星（生扶太过）', '比劫（争夺财官）'];
+        } else {
+            bing = `日主${dElem}气偏弱，难任财官，或官杀攻身，或食伤泄气，需生扶`;
+            yaoElem = BEI_SHENG[dElem]; // 生我者为印
+            ji = ['财星（耗身太过）', '官杀（克身无情）', '食伤（泄身元气）'];
+        }
+
+        const elemName = {木:'木',火:'火',土:'土',金:'金',水:'水'};
+        const elemColor = {木:'绿/青',火:'红/紫',土:'黄/棕',金:'白/金',水:'黑/蓝'};
+        yao = `${elemName[yaoElem]} (${elemColor[yaoElem]})`;
+
+        return { bing, yao, yaoElem, ji, 
+            quote: `《神峰通考》病药说：${bing.substring(0,20)}...，以${elemName[yaoElem]}为药，调和五行。` };
+    }
+};
+
+// ==================== 状态 ====================
+let state = {
+    birth: { y:null, m:null, d:null, h:null },
+    bazi: null, // { year, month, day, hour, strength, geju, yongshen }
+    quizIdx: 0,
+    quizScores: {},
+    lock: false
+};
+const app = document.getElementById('app');
+
+function resetScores() { TYPE_KEYS.forEach(k => state.quizScores[k] = 0); }
+
+// ==================== 渲染器 ====================
+function renderCover() {
+    resetScores();
+    const yearOpts = []; for (let y = 1940; y <= 2026; y++) yearOpts.push(`<option value="${y}">${y}年</option>`);
+    const monthOpts = []; for (let m = 1; m <= 12; m++) monthOpts.push(`<option value="${m}">${m}月</option>`);
+    const dayOpts = []; for (let d = 1; d <= 31; d++) dayOpts.push(`<option value="${d}">${d}日</option>`);
+    const hourOpts = [`<option value="">未知</option>`];
+    for (let h = 0; h < 24; h++) hourOpts.push(`<option value="${h}">${h}:00-${h+1}:00</option>`);
+
+    app.innerHTML = `
+        <div class="cover anim-fadeSlide">
+            <div class="cover-taiji-wrap">
+                <div class="cover-taiji"><div class="cover-taiji-inner">☯️</div></div>
+            </div>
+            <h1>神峰十神</h1>
+            <div class="subtitle">八字合参 · 先天命格与后天修为<br>探《命理正宗》之源，寻本命天干</div>
+            <div class="quote">《神峰通考》云："有病方为贵，无伤不是奇。格中如去病，财禄两相随。"<br>先天命格为体，后天修为为用，二者合参，方见真章。</div>
+            <div class="input-card anim-fadeSlide anim-delay-1">
+                <div class="input-group">
+                    <label>🎂 出生日期（公历）</label>
+                    <div class="date-grid">
+                        <select id="bYear">${yearOpts}</select>
+                        <select id="bMonth">${monthOpts}</select>
+                        <select id="bDay">${dayOpts}</select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>⏰ 出生时辰（可选，精确排盘）</label>
+                    <div class="date-grid">
+                        <select id="bHour">${hourOpts}</select>
+                    </div>
+                    <div class="hint">时辰决定时柱与十神分布，不知可留空</div>
+                </div>
+            </div>
+            <button class="btn btn-primary anim-fadeSlide anim-delay-2" id="btnStart">🔮 开启命理探索</button>
+        </div>
+    `;
+    document.getElementById('btnStart').addEventListener('click', () => {
+        const y = parseInt(document.getElementById('bYear').value);
+        const m = parseInt(document.getElementById('bMonth').value);
+        const d = parseInt(document.getElementById('bDay').value);
+        const h = document.getElementById('bHour').value;
+        if (!y || !m || !d) { alert('请完整选择出生日期'); return; }
+        state.birth = { y, m, d, h: h===''?null:parseInt(h) };
+        // 排盘
+        const yearP = BaziEngine.getYearPillar(y,m,d);
+        const monthZ = BaziEngine.getMonthZhi(m,d);
+        const monthG = BaziEngine.getMonthGan(yearP.gan, monthZ);
+        const dayP = BaziEngine.getDayPillar(y,m,d);
+        const hourP = state.birth.h != null ? BaziEngine.getHourPillar(dayP.gan, state.birth.h) : null;
+        const strength = BaziEngine.analyzeStrength(dayP.gan, monthZ, dayP.zhi, yearP.gan, monthG, hourP);
+        const geju = BaziEngine.analyzeGeJu(monthZ, monthG, dayP.gan);
+        const yongshen = BaziEngine.analyzeYongShen(dayP.gan, strength, monthZ);
+        state.bazi = { year: yearP, month: {gan: monthG, zhi: monthZ}, day: dayP, hour: hourP, strength, geju, yongshen };
+        state.quizIdx = 0; resetScores();
+        renderCalc();
+    });
+}
+
+function renderCalc() {
+    app.innerHTML = `
+        <div class="calc-page anim-fadeSlide">
+            <div class="calc-taiji"></div>
+            <div class="calc-text" id="calcText">正在推演先天命格...</div>
+            <div class="calc-sub" id="calcSub">根据《神峰通考》纳音五行与节气历法排盘</div>
+            <div class="calc-progress"><div class="calc-progress-bar" id="calcBar" style="width:10%"></div></div>
+            <div class="pillars-preview" id="pillarsPreview"></div>
+        </div>
+    `;
+    const texts = [
+        { t:'正在推算年柱...', s:'以立春为界，定太岁干支', p:15 },
+        { t:'正在推算月柱...', s:'依节气月令，五虎遁月干', p:30 },
+        { t:'正在推算日柱...', s:'以甲子为基，数至出生日', p:50 },
+        { t:'正在推算时柱...', s:'五鼠遁时，定十二时辰', p:65 },
+        { t:'正在分析十神...', s:'以日干为主，定财官印食', p:75 },
+        { t:'正在判断身强身弱...', s:'得令？得地？得势？', p:85 },
+        { t:'正在合参后天修为...', s:'《神峰》曰：命好不如运好，运好不如修为', p:95 },
+        { t:'命盘已成', s:'先天后天，合参论命', p:100 }
+    ];
+    let i = 0;
+    const interval = setInterval(() => {
+        if (i >= texts.length) {
+            clearInterval(interval);
+            setTimeout(renderQuiz, 400);
+            return;
+        }
+        document.getElementById('calcText').textContent = texts[i].t;
+        document.getElementById('calcSub').textContent = texts[i].s;
+        document.getElementById('calcBar').style.width = texts[i].p + '%';
+        if (i === 3) showPillars();
+        i++;
+    }, 500);
+}
+
+function showPillars() {
+    const b = state.bazi;
+    const ss = (g) => BaziEngine.getShiShen(b.day.gan, g);
+    const cls = (g) => BaziEngine.getShiShenClass(ss(g));
+    const cg = (z) => (CANG_GAN[z] || []).join('·');
+    const h = b.hour;
+    document.getElementById('pillarsPreview').innerHTML = `
+        <div class="pillar-mini"><div class="label">年柱</div><div class="gan">${b.year.gan}</div><div class="zhi">${b.year.zhi}</div></div>
+        <div class="pillar-mini"><div class="label">月柱</div><div class="gan">${b.month.gan}</div><div class="zhi">${b.month.zhi}</div></div>
+        <div class="pillar-mini" style="border:2px solid var(--gold)"><div class="label">日柱</div><div class="gan" style="color:var(--fire)">${b.day.gan}</div><div class="zhi">${b.day.zhi}</div></div>
+        ${h ? `<div class="pillar-mini"><div class="label">时柱</div><div class="gan">${h.gan}</div><div class="zhi">${h.zhi}</div></div>` : '<div class="pillar-mini"><div class="label">时柱</div><div class="gan" style="color:var(--ink-faint)">?</div><div class="zhi">未知</div></div>'}
+    `;
+    document.getElementById('pillarsPreview').classList.add('show');
+}
+
+function renderQuiz() {
+    if (state.quizIdx >= QUESTIONS.length) { renderResult(); return; }
+    const q = QUESTIONS[state.quizIdx];
+    const prog = Math.round((state.quizIdx / QUESTIONS.length) * 100);
+    state.lock = false;
+
+    app.innerHTML = `
+        <div class="quiz-header anim-fadeSlide">
+            <div class="progress-wrap">
+                <div class="progress-info"><span>第 ${state.quizIdx+1} / ${QUESTIONS.length} 问</span><span>${prog}%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:${prog}%"></div></div>
+            </div>
+            <div class="q-meta">后天修为 · 情景抉择</div>
+            <div class="q-text">${q.text}</div>
+        </div>
+        <div class="options anim-fadeSlide anim-delay-1">
+            ${q.opts.map((o, i) => `
+                <button class="opt-card" data-idx="${i}" data-type="${o.t}">
+                    <span class="opt-letter">${String.fromCharCode(65+i)}</span>
+                    <span class="opt-text">${o.txt}</span>
+                </button>
+            `).join('')}
+        </div>
+    `;
+
+    app.querySelectorAll('.opt-card').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (state.lock) return;
+            state.lock = true;
+            const idx = parseInt(this.dataset.idx);
+            const type = this.dataset.type;
+            this.classList.add('selected');
+            state.quizScores[type] = (state.quizScores[type] || 0) + 1;
+            setTimeout(() => { state.quizIdx++; renderQuiz(); }, 380);
+        });
+    });
+}
+
+function renderResult() {
+    const b = state.bazi;
+    const dayKey = getKeyByGan(b.day.gan);
+    const innate = TYPE_DATA[dayKey];
+
+    // 后天得分排序
+    let sorted = TYPE_KEYS.map(k => ({ key:k, score: state.quizScores[k] || 0, data: TYPE_DATA[k] }))
+        .sort((a,b) => b.score - a.score);
+    const topHou = sorted[0];
+    const secondHou = sorted[1];
+
+    // 先天权重 + 后天权重 = 综合
+    // 先天日干基础分 +5，后天答题按排名加权
+    let composite = {};
+    TYPE_KEYS.forEach(k => composite[k] = (state.quizScores[k] || 0));
+    composite[dayKey] += 5; // 先天根基权重
+
+    let maxScore = -1, finalKey = dayKey;
+    TYPE_KEYS.forEach(k => { if (composite[k] > maxScore) { maxScore = composite[k]; finalKey = k; } });
+    const final = TYPE_DATA[finalKey];
+
+    // 五行能量分布（后天答题映射到五行）
+    let wuxing = {木:0,火:0,土:0,金:0,水:0};
+    sorted.forEach(s => { wuxing[s.data.elem] += s.score; });
+    const wxMax = Math.max(...Object.values(wuxing), 1);
+
+    // 喜忌
+    const ys = b.yongshen;
+    const ysElemName = {木:'木',火:'火',土:'土',金:'金',水:'水'};
+
+    // 命盘HTML
+    const ss = (g) => BaziEngine.getShiShen(b.day.gan, g);
+    const cg = (z) => (CANG_GAN[z] || []).join('·');
+    const pillarHTML = (label, gan, zhi, pos) => {
+        const shishen = ss(gan);
+        const shishenClass = BaziEngine.getShiShenClass(shishen);
+        const isDay = pos === 'day';
+        return `
+            <div class="pillar-card" style="${isDay?'border:2px solid '+final.color:''}">
+                <div class="position">${label}</div>
+                <div class="gan" style="color:${isDay?final.color:'var(--ink)'}">${gan}</div>
+                <div class="zhi">${zhi}</div>
+                <div class="shishen ${shishenClass}">${shishen}</div>
+                <div class="canggan">藏:${cg(zhi)}</div>
+            </div>
+        `;
+    };
+
+    const hourHTML = b.hour 
+        ? pillarHTML('时柱', b.hour.gan, b.hour.zhi, 'hour')
+        : `<div class="pillar-card" style="opacity:0.6"><div class="position">时柱</div><div class="gan" style="color:var(--ink-faint);font-size:1.4rem">未知</div><div class="zhi">-</div><div class="shishen" style="background:#f0ece4;color:#a89f8e">待补</div></div>`;
+
+    // 后天能量条
+    const energyBars = sorted.map((s, i) => {
+        const pct = Math.round((s.score / Math.max(sorted[0].score, 1)) * 100);
+        return `
+            <div class="energy-row">
+                <span class="energy-label">${s.data.emoji} ${s.data.name.slice(0,2)}</span>
+                <div class="energy-bar-wrap"><div class="energy-bar" style="width:${pct}%; background:${s.data.color};"></div></div>
+                <span class="energy-score">${s.score}</span>
+            </div>
+        `;
+    }).join('');
+
+    // 五行能量条
+    const wxBars = Object.entries(wuxing).map(([elem, score]) => {
+        const colors = {木:'var(--wood)',火:'var(--fire)',土:'var(--earth)',金:'var(--metal)',水:'var(--water)'};
+        const icons = {木:'🌲',火:'🔥',土:'⛰️',金:'⚜️',水:'💧'};
+        const pct = Math.round((score / wxMax) * 100);
+        return `
+            <div class="energy-row">
+                <span class="energy-label">${icons[elem]} ${elem}</span>
+                <div class="energy-bar-wrap"><div class="energy-bar" style="width:${pct}%; background:${colors[elem]};"></div></div>
+                <span class="energy-score">${score}</span>
+            </div>
+        `;
+    }).join('');;
+
+    // 综合分析文案
+    let zongheText = '';
+    if (dayKey === topHou.key) {
+        zongheText = `您的<b>先天命格</b>与<b>后天修为</b>高度合一，${innate.name}之气纯粹而集中。先天日干为<b>${b.day.gan}</b>，生于<b>${b.month.zhi}月</b>，${b.strength.desc}。后天二十道情景抉择，亦指向${innate.name}，说明您的修为与命格同频共振，如顺水行舟，事半功倍。《神峰通考》谓之"<b>格成局就</b>"，宜顺着天性发挥，必有所成。`;
+    } else {
+        zongheText = `您的<b>先天命格</b>为${innate.name}（日干${b.day.gan}），生于${b.month.zhi}月，${b.strength.desc}；而<b>后天修为</b>偏向${topHou.data.name}，形成"<b>先天${innate.name.slice(0,2)}，后天${topHou.data.name.slice(0,2)}</b>"的复合格局。《神峰通考》云"<b>有病方为贵</b>"，此种差异恰是您人生修行的方向——以后天${topHou.data.elem}性之${topHou.data.name.slice(3)}，调和先天${innate.elem}性之${innate.name.slice(3)}，刚柔相济，阴阳互补，方成大器。`;
+    }
+
+    app.innerHTML = `
+        <div class="hero-card anim-fadeSlide">
+            <div class="hero-avatar" style="border-color:${final.color}30;">${final.emoji}</div>
+            <div class="hero-name" style="color:${final.color}">${final.name}</div>
+            <div class="hero-tagline">${final.tagline}</div>
+            <div class="hero-badges">
+                <span class="badge">先天：${innate.name}</span>
+                <span class="badge">后天：${topHou.data.name}</span>
+                <span class="badge">${b.strength.level}</span>
+            </div>
+        </div>
+
+        <div class="result-section anim-fadeSlide anim-delay-1">
+            <div class="sec-title"><span class="icon">📜</span> 八字命盘 <div class="line"></div></div>
+            <div class="mingpan-grid">
+                ${pillarHTML('年柱', b.year.gan, b.year.zhi, 'year')}
+                ${pillarHTML('月柱', b.month.gan, b.month.zhi, 'month')}
+                ${pillarHTML('日柱', b.day.gan, b.day.zhi, 'day')}
+                ${hourHTML}
+            </div>
+            <div class="hint" style="margin-top:10px;text-align:center;">日主（日干）为命主自身，以日干论十神、定格局、取用神</div>
+        </div>
+
+        <div class="result-section anim-fadeSlide anim-delay-2">
+            <div class="sec-title"><span class="icon">🌟</span> 先天命格 <div class="line"></div></div>
+            <div class="analysis-box ${innate.elem === '木'?'wood':innate.elem === '火'?'fire':innate.elem === '土'?'earth':innate.elem === '金'?'metal':'water'}">
+                <h4>日主 ${b.day.gan} · ${innate.name}</h4>
+                <p>${innate.desc}</p>
+                <p style="margin-top:8px;font-size:0.85rem;color:var(--ink-light);font-style:italic;border-top:1px dashed rgba(0,0,0,0.08);padding-top:8px;">${innate.shenfeng}</p>
+            </div>
+            <div class="grid-2" style="margin-top:12px;">
+                <div class="info-card card-strong">
+                    <h4>✨ 天赋优势</h4>
+                    <ul>${innate.strengths.map(s=>`<li>${s}</li>`).join('')}</ul>
+                </div>
+                <div class="info-card card-weak">
+                    <h4>🌱 成长注意</h4>
+                    <ul>${innate.weaknesses.map(w=>`<li>${w}</li>`).join('')}</ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section anim-fadeSlide anim-delay-2">
+            <div class="sec-title"><span class="icon">⚖️</span> 命局判断 <div class="line"></div></div>
+            <div class="analysis-box">
+                <h4>身强身弱 · ${b.strength.level}</h4>
+                <p>日主<b>${b.day.gan}</b>属<b>${GAN_ELEM[b.day.gan]}</b>，生于<b>${b.month.zhi}月</b>（${ZHI_ELEM[b.month.zhi]}旺之月）。经综合核算月令、日支、干支生扶，判定为：<span class="highlight">${b.strength.level}</span>。</p>
+                <p>${b.strength.desc}。命局评分：<span class="highlight">${b.strength.score}</span> / 100。</p>
+            </div>
+            <div class="analysis-box" style="border-left-color:var(--metal)">
+                <h4>格局初探 · ${b.geju.name}</h4>
+                <p>${b.geju.desc}。以月令<b>${b.month.zhi}</b>（${ZHI_ELEM[b.month.zhi]}）取格，月干透出${BaziEngine.getShiShen(b.day.gan, b.month.gan)}，配合日主${b.strength.level}，宜顺其势而取用神。</p>
+            </div>
+        </div>
+
+        <div class="result-section anim-fadeSlide anim-delay-3">
+            <div class="sec-title"><span class="icon">🌊</span> 后天能量 <div class="line"></div></div>
+            <p style="font-size:0.9rem;margin-bottom:14px;color:var(--ink-light);">通过二十道情景抉择，测得您后天修为的十天干气场分布：</p>
+            ${energyBars}
+            <div style="margin-top:18px; padding-top:14px; border-top:1px dashed #e8e0d4;">
+                <p style="font-size:0.85rem;margin-bottom:10px;font-weight:700;">五行能量转化：</p>
+                ${wxBars}
+            </div>
+            <div class="analysis-box" style="margin-top:14px;">
+                <p><b>后天主导：</b>${topHou.data.name}（${topHou.score}分）${secondHou.score > 0 ? `，辅以${secondHou.data.name}（${secondHou.score}分）` : ''}。</p>
+                <p style="margin-top:6px;font-size:0.85rem;color:var(--ink-light);">后天修为反映您当下的行为模式与心理倾向，是先天命格在环境中的显化与调适。</p>
+            </div>
+        </div>
+
+        <div class="result-section anim-fadeSlide anim-delay-3">
+            <div class="sec-title"><span class="icon">🔮</span> 综合分析 <div class="line"></div></div>
+            <div class="analysis-box" style="background:linear-gradient(135deg, ${innate.color}08, ${topHou.data.color}08); border-left-color:${final.color};">
+                <h4 style="color:${final.color}">最终人格：${final.name}</h4>
+                <p>${zongheText}</p>
+            </div>
+            <div style="margin-top:12px; font-size:0.9rem; line-height:1.8;">
+                <p><b>人格画像：</b>${final.desc.substring(0, 60)}... 您兼具${innate.name.slice(0,2)}之${innate.elem}性与${topHou.data.name.slice(0,2)}之${topHou.data.elem}性，${dayKey === topHou.key ? '能量纯粹，宜专精深耕。' : '阴阳调和，宜博采众长。'}</p>
+            </div>
+            <div class="tag-cloud">
+                ${final.careers.map(c => `<span class="tag-pill">${c}</span>`).join('')}
+            </div>
+        </div>
+
+        <div class="result-section anim-fadeSlide anim-delay-4">
+            <div class="sec-title"><span class="icon">💊</span> 喜忌用神 <span style="font-size:0.8rem;color:var(--ink-faint);font-weight:400;">（《神峰通考》病药说）</span> <div class="line"></div></div>
+            <div class="analysis-box">
+                <h4>🩺 命局之"病"</h4>
+                <p>${ys.bing}。</p>
+            </div>
+            <div class="yongshen-grid">
+                <div class="ys-card ys-yao">
+                    <div class="ys-title">🌟 喜用神</div>
+                    <div class="ys-content">${ys.yao}</div>
+                </div>
+                <div class="ys-card ys-xi">
+                    <div class="ys-title">✅ 所喜</div>
+                    <div class="ys-content">${ysElemName[ys.yaoElem]}</div>
+                </div>
+                <div class="ys-card ys-ji">
+                    <div class="ys-title">❌ 所忌</div>
+                    <div class="ys-content">${ys.ji.join('、').substring(0,20)}</div>
+                </div>
+                <div class="ys-card ys-chou">
+                    <div class="ys-title">⚠️ 仇神</div>
+                    <div class="ys-content">生忌神者</div>
+                </div>
+            </div>
+            <div class="analysis-box" style="margin-top:12px;font-size:0.85rem;">
+                <p style="font-style:italic;color:var(--ink-light);">${ys.quote}</p>
+            </div>
+        </div>
+
+        <div class="result-section anim-fadeSlide anim-delay-4">
+            <div class="sec-title"><span class="icon">🎨</span> 五行调和 <div class="line"></div></div>
+            <div class="analysis-box ${innate.elem === '木'?'wood':innate.elem === '火'?'fire':innate.elem === '土'?'earth':innate.elem === '金'?'metal':'water'}">
+                <h4>先天补救 · ${innate.remedy.elem}</h4>
+                <p><b>用色：</b>${innate.remedy.color}</p>
+                <p><b>行动：</b>${innate.remedy.action}</p>
+                <p style="font-style:italic;margin-top:6px;font-size:0.85rem;">"${innate.remedy.quote}"</p>
+            </div>
+            <div class="analysis-box" style="border-left-color:var(--earth)">
+                <h4>后天调和 · ${ysElemName[ys.yaoElem]}</h4>
+                <p>根据《神峰通考》病药说，您当前命局需补<span class="highlight">${ysElemName[ys.yaoElem]}</span>以调和五行偏枯。</p>
+                <p style="margin-top:6px;"><b>建议：</b>多接触${ysElemName[ys.yaoElem]}属性之颜色、方位、材质与职业，避开${ys.ji[0].substring(0,2)}属性过重之环境。</p>
+            </div>
+        </div>
+
+        <div class="share-bar anim-fadeSlide anim-delay-4">
+            <h3>命盘已成，道在修为</h3>
+            <p>《神峰通考》曰："命好不如运好，运好不如修为高。"<br>知命者不怨天，知己者不怨人。</p>
+            <div class="btn-row" style="margin-top:0;">
+                <button class="btn btn-outline btn-sm" id="btnRetry" style="border-color:rgba(255,255,255,0.3);color:#f7f3e6;">🔄 重新探源</button>
+                <button class="btn btn-primary btn-sm" id="btnShare">📤 分享命格</button>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            本测算基于《神峰通考》命理学说与性格心理学模型，仅供文化参考与自我探索。<br>命运非定数，修为可改运。知命而为，方是正道。
+        </div>
+    `;
+
+    // 触发能量条动画
+    setTimeout(() => {
+        app.querySelectorAll('.energy-bar').forEach(bar => {
+            const w = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => bar.style.width = w, 100);
+        });
+    }, 300);
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+        state = { birth:{y:null,m:null,d:null,h:null}, bazi:null, quizIdx:0, quizScores:{}, lock:false };
+        renderCover();
+    });
+    document.getElementById('btnShare').addEventListener('click', () => {
+        const text = `☯️ 神峰十神合参
+我命【${final.name}】${final.emoji}
+先天日干：${b.day.gan}（${innate.name}）
+命局：${b.strength.level} · ${b.geju.name}
+喜用神：${ys.yao}
+测测你的天干命格～`;
+        if (navigator.share) navigator.share({title:'神峰十神人格', text}).catch(()=>{});
+        else navigator.clipboard?.writeText(text).then(()=>alert('命格文案已复制')).catch(()=>{});
+    });
+}
+
+function getKeyByGan(gan) {
+    const map = {甲:'jia',乙:'yi',丙:'bing',丁:'ding',戊:'wu',己:'ji',庚:'geng',辛:'xin',壬:'ren',癸:'gui'};
+    return map[gan] || 'jia';
+}
+
+// 启动
+renderCover();
+</script>
+</body>
+</html>
